@@ -99,7 +99,7 @@ function CourseDetails() {
     instructor,
     studentsEnrolled,
     createdAt,
-  } = response.data?.courseDetails
+  } = response.data?.courseDetails || {}
 
   const handleBuyCourse = () => {
     if (token) {
@@ -242,15 +242,21 @@ function CourseDetails() {
               <p className="text-[28px] font-semibold">Author</p>
               <div className="flex items-center gap-4 py-4">
                 <img
+                  // src={
+                  //   instructor.image
+                  //     ? instructor.image
+                  //     : `https://api.dicebear.com/5.x/initials/svg?seed=${instructor.firstName} ${instructor.lastName}`
+                  // }
                   src={
-                    instructor.image
-                      ? instructor.image
-                      : `https://api.dicebear.com/5.x/initials/svg?seed=${instructor.firstName} ${instructor.lastName}`
-                  }
+  instructor?.image
+    ? instructor?.image
+    : `https://api.dicebear.com/5.x/initials/svg?seed=${instructor?.firstName || "User"} ${instructor?.lastName || ""}`
+}
                   alt="Author"
                   className="h-14 w-14 rounded-full object-cover"
                 />
-                <p className="text-lg">{`${instructor.firstName} ${instructor.lastName}`}</p>
+                {/* <p className="text-lg">{`${instructor.firstName} ${instructor.lastName}`}</p> */}
+                <p className="text-lg">{`${instructor?.firstName || ""} ${instructor?.lastName || ""}`}</p>
               </div>
               <p className="text-richblack-50">
                 {instructor?.additionalDetails?.about}
