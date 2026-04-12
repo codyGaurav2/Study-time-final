@@ -55,7 +55,7 @@ const coursesSchema = new mongoose.Schema({
 	},
 	createdAt: {
 		type:Date,
-		defauly: Date.now
+		default: Date.now
 	},
 });
 

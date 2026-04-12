@@ -145,6 +145,7 @@ exports.login = async(req,res) =>{
       .populate("additionalDetails");
 
 
+
       if(!user){
         // Return 401 Unauthorized status code with error message
 			return res.status(401).json({
@@ -162,6 +163,7 @@ exports.login = async(req,res) =>{
             expiresIn: "24h"
           }
         );
+
 
         // Save token to user document in database
         user.token = token;
@@ -274,6 +276,7 @@ exports.changePassword = async(req,res) =>{
 				.status(401)
 				.json({ success: false, message: "The password is incorrect" });
 		}
+    
 
 
     if (newPassword !== confirmPassword) {

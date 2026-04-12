@@ -3,9 +3,11 @@ require("dotenv").config();
 
 exports.connect = () => {
     mongoose.connect(process.env.MONGODB_URL, {
+        //   useNewUrlParser: true,
+        //   useUnifiedTopology: true,
        
     })
-    .then(() => console.log("DB Connected Successfully"))
+    .then(() => console.log("DB Connected Successfully and atlas connected"))
     .catch( (error) => {
         console.log("DB Connection Failed");
         console.error(error);
