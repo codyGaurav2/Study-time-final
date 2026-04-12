@@ -9,8 +9,7 @@ import TimelineSection from "../components/core/Homepage/TimelineSection"
 import LearningLanguageSection from "../components/core/Homepage/LearningLanguageSection"; 
 import InstructorSection from "../components/core/Homepage/InstructorSection";
 import Footer from "../components/common/Footer";
-import ReviewSlider from "../components/common/ReviewSlider";
-
+import ReviewSlide from "../components/common/ReviewSlide";
 const Home = () =>{
 return(
      <div>
@@ -198,7 +197,7 @@ return(
 <h2 className='text-center text-4xl font-semobold mt-10'>
 Review from others
 </h2>
-<ReviewSlider/>
+<ReviewSlide/>
         </div>
         {/* footer */}
 
