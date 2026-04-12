@@ -201,6 +201,58 @@ exports.login = async(req,res) =>{
   }
 }
 
+exports.sendOTP = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    // check existing user
+    const checkUserPresent = await User.findOne({ email });
+
+    if (checkUserPresent) {
+      return res.status(401).json({
+        success: false,
+        message: "User already registered",
+      });
+    }
+
+    // generate OTP
+    let otp = otpGenerator.generate(6, {
+      upperCaseAlphabets: false,
+      lowerCaseAlphabets: false,
+      specialChars: false,
+    });
+
+    // ensure unique OTP
+    let result = await OTP.findOne({ otp });
+
+    while (result) {
+      otp = otpGenerator.generate(6, {
+        upperCaseAlphabets: false,
+        lowerCaseAlphabets: false,
+        specialChars: false,
+      });
+      result = await OTP.findOne({ otp });
+    }
+
+    // save OTP (this triggers email)
+    const otpBody = await OTP.create({ email, otp });
+
+    console.log("✅ OTP saved:", otpBody);
+
+    return res.status(200).json({
+      success: true,
+      message: "OTP sent successfully",
+    });
+
+  } catch (error) {
+    console.log("❌ OTP ERROR:", error.message);
+    return res.status(500).json({
+      success: false,
+      error: error.message,
+    });
+  }
+};
+
 // exports.sendOTP =async(req,res) =>{
 //   try{
 
@@ -256,58 +308,58 @@ exports.login = async(req,res) =>{
 //   }
 // }
 
-exports.sendOTP = async (req, res) => {
-  try {
-    const { email } = req.body;
+// exports.sendOTP = async (req, res) => {
+//   try {
+//     const { email } = req.body;
 
-    const checkUserPresent = await User.findOne({ email });
+//     const checkUserPresent = await User.findOne({ email });
 
-    if (checkUserPresent) {
-      return res.status(401).json({
-        success: false,
-        message: "User is already registered",
-      });
-    }
+//     if (checkUserPresent) {
+//       return res.status(401).json({
+//         success: false,
+//         message: "User is already registered",
+//       });
+//     }
 
-    // ✅ Generate OTP
-    let otp = otpGenerator.generate(6, {
-      upperCaseAlphabets: false,
-      lowerCaseAlphabets: false,
-      specialChars: false,
-    });
+//     // ✅ Generate OTP
+//     let otp = otpGenerator.generate(6, {
+//       upperCaseAlphabets: false,
+//       lowerCaseAlphabets: false,
+//       specialChars: false,
+//     });
 
-    // ✅ Ensure unique OTP
-    let result = await OTP.findOne({ otp });
+//     // ✅ Ensure unique OTP
+//     let result = await OTP.findOne({ otp });
 
-    while (result) {
-      otp = otpGenerator.generate(6, {
-        upperCaseAlphabets: false,
-        lowerCaseAlphabets: false,
-        specialChars: false,
-      });
+//     while (result) {
+//       otp = otpGenerator.generate(6, {
+//         upperCaseAlphabets: false,
+//         lowerCaseAlphabets: false,
+//         specialChars: false,
+//       });
 
-      result = await OTP.findOne({ otp });
-    }
+//       result = await OTP.findOne({ otp });
+//     }
 
-    // ✅ Save OTP (this triggers email)
-    const otpPayload = { email, otp };
-    const otpBody = await OTP.create(otpPayload);
+//     // ✅ Save OTP (this triggers email)
+//     const otpPayload = { email, otp };
+//     const otpBody = await OTP.create(otpPayload);
 
-    console.log("OTP saved:", otpBody);
+//     console.log("OTP saved:", otpBody);
 
-    return res.status(200).json({
-      success: true,
-      message: "OTP Sent Successfully",
-    });
+//     return res.status(200).json({
+//       success: true,
+//       message: "OTP Sent Successfully",
+//     });
 
-  } catch (error) {
-    console.log(error.message);
-    return res.status(500).json({
-      success: false,
-      error: error.message,
-    });
-  }
-};
+//   } catch (error) {
+//     console.log(error.message);
+//     return res.status(500).json({
+//       success: false,
+//       error: error.message,
+//     });
+//   }
+// };
 
 
 exports.changePassword = async(req,res) =>{
