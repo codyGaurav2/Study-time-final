@@ -48,13 +48,26 @@ async function sendVerificationEmail(email,otp) {
 
 //define a pre save hook to send email after the document has been saved
 
-OTPSchema.pre("save",async function(){
-    //only send an email when document is created
+// OTPSchema.pre("save",async function(){
+//     //only send an email when document is created
 
-    if(this.isNew){
-        await sendVerificationEmail(this.email,this.otp);
-    }
+//     if(this.isNew){
+//         await sendVerificationEmail(this.email,this.otp);
+//     }
    
+// });
+
+
+OTPSchema.pre("save", async function (next) {
+  try {
+    if (this.isNew) {
+      await sendVerificationEmail(this.email, this.otp);
+    }
+    next(); // ✅ continue saving
+  } catch (error) {
+    console.log("EMAIL SEND ERROR (OTP):", error);
+    next(); // ✅ DON'T BLOCK DB SAVE
+  }
 });
 
 
