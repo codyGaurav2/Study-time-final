@@ -42,45 +42,35 @@
 
 
 
-
-
 const nodemailer = require("nodemailer");
-console.log("MAIL_HOST:", process.env.MAIL_HOST);
-console.log("MAIL_PORT:", process.env.MAIL_PORT);
-const transporter = nodemailer.createTransport({
-  host: process.env.MAIL_HOST,
-  port: Number(process.env.MAIL_PORT), // ✅ fix
-  secure: false,
-  auth: {
-    user: process.env.MAIL_USER,
-    pass: process.env.MAIL_PASS,
-  },
-});
-
-// ✅ verify once when server starts
-transporter.verify((err, success) => {
-  if (err) {
-    console.log("SMTP ERROR ❌:", err);
-  } else {
-    console.log("SMTP READY ✅");
-  }
-});
 
 const mailSender = async (email, title, body) => {
   try {
-    let info = await transporter.sendMail({
-      from: `"StudyNotion" <${process.env.MAIL_USER}>`, // ✅ important fix
+    const transporter = nodemailer.createTransport({
+      host: process.env.MAIL_HOST,
+      port: Number(process.env.MAIL_PORT),
+      secure: false,
+      auth: {
+        user: process.env.MAIL_USER,
+        pass: process.env.MAIL_PASS,
+      },
+    });
+
+  await transporter.verify();
+console.log("SMTP READY ✅");
+
+    const info = await transporter.sendMail({
+      from: `"StudyNotion" <${process.env.MAIL_USER}>`,
       to: email,
       subject: title,
       html: body,
     });
 
-    console.log("MAIL SENT ✅:", info.messageId);
+    console.log("Email sent successfully:", info.messageId);
     return info;
 
   } catch (error) {
-    console.log("MAIL ERROR ❌:", error.message);
-    throw error; // ✅ important
+    console.log("Error while sending mail:", error);
   }
 };
 
