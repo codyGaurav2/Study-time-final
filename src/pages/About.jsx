@@ -107,15 +107,21 @@ const About = () => {
         <LearningGrid />
         <ContactFormSection />
       </section>
-  <div className='w-11/12 mx-auto max-w-maxContent flex-col items-center justify-between gap-8 first-letter bg-richblack-900 text-white'>
+<div className='w-full bg-richblack-900 text-white py-16'>
+  <div className='mx-auto w-11/12 max-w-maxContent flex flex-col items-center gap-10'>
 
+    <h2 className='text-center text-4xl font-semibold'>
+      Review from others
+    </h2>
 
+    <div className='w-full flex justify-center'>
+      <div className='max-w-[400px] w-full'>
+        <ReviewSlide />
+      </div>
+    </div>
 
-<h2 className='text-center text-4xl font-semobold mt-10'>
-Review from others
-</h2>
-<ReviewSlide/>
-        </div>
+  </div>
+</div>
       <Footer />
     </div>
   )
