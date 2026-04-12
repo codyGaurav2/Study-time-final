@@ -23,7 +23,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(
 	cors({
-		origin:"*",
+		origin:"study-time-final-frontend-app.vercel.app",
 		credentials:true,
 	})
 )
