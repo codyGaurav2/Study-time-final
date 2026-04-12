@@ -17,7 +17,7 @@ import { Autoplay, FreeMode, Pagination } from "swiper/modules"
 
 import { ratingsEndpoints } from "../../services/apis"
 import { apiConnector } from "../../services/apiconnector"
-function ReviewSlider() {
+function ReviewSlide() {
   const [reviews, setReviews] = useState([])
   const truncateWords = 15
 
@@ -104,5 +104,5 @@ function ReviewSlider() {
   )
 }
 
-export default ReviewSlider;
+export default ReviewSlide;
 
