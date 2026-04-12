@@ -160,16 +160,27 @@ async function sendVerificationEmail(email, otp) {
   }
 }
 
-// ✅ PRE SAVE HOOK
-OTPSchema.pre("save", async function (next) {
+// // ✅ PRE SAVE HOOK
+// OTPSchema.pre("save", async function (next) {
+//   try {
+//     if (this.isNew) {
+//       await sendVerificationEmail(this.email, this.otp);
+//     }
+//     next();
+//   } catch (error) {
+//     console.log("❌ EMAIL SEND ERROR:", error);
+//     next();
+//   }
+// });
+
+OTPSchema.pre("save", async function () {
   try {
     if (this.isNew) {
+      console.log("📩 Sending OTP to:", this.email);
       await sendVerificationEmail(this.email, this.otp);
     }
-    next();
   } catch (error) {
     console.log("❌ EMAIL SEND ERROR:", error);
-    next();
   }
 });
 
