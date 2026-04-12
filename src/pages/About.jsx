@@ -10,7 +10,7 @@ import LearningGrid from "../components/core/AboutPage/LearningGrid"
 import Quote from "../components/core/AboutPage/Quote"
 import StatsComponenet from "../components/core/AboutPage/Stats"
 import Highlight from "../components/core/Homepage/Highlight"
-// import ReviewSlide from "../components/common/ReviewSlide"
+ import ReviewSlide from "../components/common/ReviewSlide"
 
 const About = () => {
   return (
@@ -114,7 +114,7 @@ const About = () => {
           Reviews from other learners
         </h1>
         
-          {/* <ReviewSlide/> */}
+          <ReviewSlide/>
       </div>
       <Footer />
     </div>
