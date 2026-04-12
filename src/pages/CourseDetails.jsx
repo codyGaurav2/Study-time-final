@@ -267,7 +267,6 @@
 
 // export default CourseDetails
 
-
 import React, { useEffect, useState } from "react"
 import { BiInfoCircle } from "react-icons/bi"
 import { HiOutlineGlobeAlt } from "react-icons/hi"
@@ -282,6 +281,7 @@ import CourseAccordionBar from "../components/core/Course/CourseAccordionBar"
 import { formatDate } from "../services/formatDate"
 import { fetchCourseDetails } from "../services/operations/courseDetailsAPI"
 import { buyCourse } from "../services/operations/studentFeaturesAPI"
+import { addToCart } from "../slices/cartSlice"   // ✅ ADD THIS
 import GetAvgRating from "../utils/avgRating"
 import Error from "./Error"
 
@@ -298,13 +298,16 @@ function CourseDetails() {
   const [response, setResponse] = useState(null)
   const [confirmationModal, setConfirmationModal] = useState(null)
 
+  // FETCH COURSE DETAILS
   useEffect(() => {
     ;(async () => {
       try {
+        console.log("Fetching course:", courseId)
         const res = await fetchCourseDetails(courseId)
+        console.log("Course Response:", res)
         setResponse(res)
       } catch (error) {
-        console.log("Could not fetch Course Details")
+        console.log("Could not fetch Course Details", error)
       }
     })()
   }, [courseId])
@@ -336,6 +339,7 @@ function CourseDetails() {
     setTotalNoOfLectures(lectures)
   }, [response])
 
+  // LOADING STATE
   if (loading || !response) {
     return (
       <div className="grid min-h-screen place-items-center">
@@ -361,10 +365,15 @@ function CourseDetails() {
     createdAt,
   } = response.data.courseDetails
 
+  // ✅ BUY COURSE
   const handleBuyCourse = () => {
+    console.log("Buy Now clicked")
+
     if (token) {
+      console.log("Token found, proceeding to buy")
       buyCourse(token, [courseId], user, navigate, dispatch)
     } else {
+      console.log("User not logged in")
       setConfirmationModal({
         text1: "You are not logged in!",
         text2: "Please login to Purchase Course.",
@@ -374,6 +383,26 @@ function CourseDetails() {
         btn2Handler: () => setConfirmationModal(null),
       })
     }
+  }
+
+  // ✅ ADD TO CART
+  const handleAddToCart = () => {
+    console.log("Add to Cart clicked")
+
+    if (!token) {
+      setConfirmationModal({
+        text1: "You are not logged in!",
+        text2: "Please login to add to cart.",
+        btn1Text: "Login",
+        btn2Text: "Cancel",
+        btn1Handler: () => navigate("/login"),
+        btn2Handler: () => setConfirmationModal(null),
+      })
+      return
+    }
+
+    dispatch(addToCart(response.data.courseDetails))
+    console.log("Course added to cart")
   }
 
   if (paymentLoading) {
@@ -390,7 +419,7 @@ function CourseDetails() {
       <div className="w-full bg-richblack-800 py-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 lg:flex-row">
 
-          {/* LEFT CONTENT */}
+          {/* LEFT */}
           <div className="flex-1 text-richblack-5">
             <img
               src={thumbnail}
@@ -422,8 +451,8 @@ function CourseDetails() {
             </div>
           </div>
 
-          {/* RIGHT SIDEBAR (FIXED BUTTONS HERE) */}
-          <div className="w-full max-w-sm rounded-lg bg-richblack-700 p-5 h-fit">
+          {/* RIGHT SIDEBAR */}
+          <div className="w-full max-w-sm rounded-lg bg-richblack-700 p-5 h-fit sticky top-20">
             <p className="text-3xl font-bold text-richblack-5">
               ₹ {price}
             </p>
@@ -435,17 +464,20 @@ function CourseDetails() {
               Buy Now
             </button>
 
-            <button className="blackButton mt-3 w-full">
+            <button
+              onClick={handleAddToCart}
+              className="blackButton mt-3 w-full"
+            >
               Add to Cart
             </button>
           </div>
         </div>
       </div>
 
-      {/* MAIN CONTENT */}
+      {/* MAIN */}
       <div className="mx-auto max-w-6xl px-4 text-richblack-5">
-        
-        {/* WHAT YOU WILL LEARN */}
+
+        {/* WHAT YOU LEARN */}
         <div className="my-8 border p-6">
           <h2 className="text-2xl font-semibold">What you'll learn</h2>
           <div className="mt-4">
