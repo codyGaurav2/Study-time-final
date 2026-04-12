@@ -49,7 +49,7 @@ function CourseDetails() {
   // Calculating Avg Review count
   const [avgReviewCount, setAvgReviewCount] = useState(0)
   useEffect(() => {
-    const count = GetAvgRating(response?.data?.courseDetails.ratingAndReviews)
+    const count = GetAvgRating(response?.data?.courseDetails?.ratingAndReviews)
     setAvgReviewCount(count)
   }, [response])
   // console.log("avgReviewCount: ", avgReviewCount)
@@ -151,8 +151,14 @@ function CourseDetails() {
               <div className="text-md flex flex-wrap items-center gap-2">
                 <span className="text-yellow-25">{avgReviewCount}</span>
                 <RatingStars Review_Count={avgReviewCount} Star_Size={24} />
-                <span>{`(${ratingAndReviews.length} reviews)`}</span>
-                <span>{`${studentsEnrolled.length} students enrolled`}</span>
+                {/* <span>{`(${ratingAndReviews.length} reviews)`}</span> */}
+                <span>{`(${ratingAndReviews?.length || 0} reviews)`}</span>
+                {/* <span>{`${studentsEnrolled.length} students enrolled`}</span>
+               */}
+
+               <span>{`${studentsEnrolled?.length || 0} students enrolled`}</span>
+
+
               </div>
               <div>
                 <p className="">
@@ -207,7 +213,8 @@ function CourseDetails() {
               <div className="flex flex-wrap justify-between gap-2">
                 <div className="flex gap-2">
                   <span>
-                    {courseContent.length} {`section(s)`}
+                    {/* {courseContent.length} {`section(s)`} */}
+                    {courseContent?.length || 0} {`section(s)`}
                   </span>
                   <span>
                     {totalNoOfLectures} {`lecture(s)`}

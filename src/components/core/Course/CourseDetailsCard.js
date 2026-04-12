@@ -65,18 +65,18 @@ function CourseDetailsCard({course, setConfirmationModal, handleBuyCourse}) {
                 <button
                  className='bg-yellow-50 w-fit p-2 text-richblack-900'
                     onClick={
-                        user && course?.studentsEnrolled.includes(user?._id)
+                        user && course?.studentsEnrolled?.includes(user?._id)
                         ? ()=> navigate("/dashboard/enrolled-courses")
                         : handleBuyCourse
                     }
                 >
                     {
-                        user && course?.studentsEnrolled.includes(user?._id) ? "Go to Course ": "Buy Now"
+                        user && course?.studentsEnrolled?.includes(user?._id) ? "Go to Course ": "Buy Now"
                     }
                 </button>
 
                 {
-                    (!course?.studentsEnrolled.includes(user?._id)) && (
+                    (!course?.studentsEnrolled?.includes(user?._id)) && (
                         <button onClick={handleAddToCart}  
                         className='bg-yellow-50 w-fit text-richblack-900 p-2 '>
                             Add to Cart
@@ -93,7 +93,7 @@ function CourseDetailsCard({course, setConfirmationModal, handleBuyCourse}) {
                 <p className={`my-2 text-xl font-semibold `}>
                     This Course Includes:
                 </p>
-                <div className='lex flex-col gap-3 text-sm text-caribbeangreen-100'>
+                <div className='flex flex-col gap-3 text-sm text-caribbeangreen-100'>
                     {
                         course?.instructions?.map((item, index)=> (
                             <p key={index} className='flex gap-2'>
