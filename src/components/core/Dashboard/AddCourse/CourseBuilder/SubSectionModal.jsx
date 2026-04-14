@@ -26,7 +26,7 @@ export default function SubSectionModal({
     setValue,
     formState: { errors },
     getValues,
-  } = useForm()
+  } = useForm()    
 
   // console.log("view", view)
   // console.log("edit", edit)
